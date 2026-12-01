@@ -104,9 +104,9 @@ class PeiWindow(QWidget):
         self.media_failed = False
 
         self.player = QMediaPlayer(self)
-        self.audio = QAudioOutput(self)
-        self.audio.setVolume(0.65)
-        self.player.setAudioOutput(self.audio)
+        # self.audio = QAudioOutput(self)
+        # self.audio.setVolume(0.65)
+        # self.player.setAudioOutput(self.audio)
         self.build_interface()
         self.player.setVideoOutput(self.video_view.video_item)
         self.video_view.video_item.videoSink().videoFrameChanged.connect(self.show_video_frame)
@@ -115,7 +115,7 @@ class PeiWindow(QWidget):
         self.player.playbackStateChanged.connect(self.refresh_controls)
         self.player.mediaStatusChanged.connect(self.media_status_changed)
         self.player.hasVideoChanged.connect(self.refresh_controls)
-        self.player.hasAudioChanged.connect(self.refresh_controls)
+        # self.player.hasAudioChanged.connect(self.refresh_controls)
         self.player.seekableChanged.connect(self.refresh_controls)
         self.player.errorOccurred.connect(self.media_error)
 
@@ -261,10 +261,10 @@ class PeiWindow(QWidget):
         self.play_button.clicked.connect(self.toggle_playback)
         controls.addWidget(self.play_button)
         controls.addStretch()
-        self.sound_button = button("Звук включён")
-        self.sound_button.setCheckable(True)
-        self.sound_button.toggled.connect(self.set_muted)
-        controls.addWidget(self.sound_button)
+        # self.sound_button = button("Звук включён")
+        # self.sound_button.setCheckable(True)
+        # self.sound_button.toggled.connect(self.set_muted)
+        # controls.addWidget(self.sound_button)
         layout.addLayout(controls)
         return frame
 
@@ -350,7 +350,7 @@ class PeiWindow(QWidget):
         ready = self.can_play()
         self.play_button.setText("Ⅱ  Пауза" if playing else "▶  Воспроизвести")
         self.play_button.setEnabled(ready)
-        self.sound_button.setEnabled(ready and self.player.hasAudio())
+        #self.sound_button.setEnabled(ready and self.player.hasAudio())
         self.timeline.setEnabled(ready and self.duration > 0 and self.player.isSeekable())
         self.open_button.setEnabled(self.analysis_thread is None)
         if self.analysis_thread is not None:
@@ -368,9 +368,9 @@ class PeiWindow(QWidget):
                 self.player.setPosition(0)
             self.player.play()
 
-    def set_muted(self, muted: bool):
-        self.audio.setMuted(muted)
-        self.sound_button.setText("Звук выключен" if muted else "Звук включён")
+    # def set_muted(self, muted: bool):
+    #     self.audio.setMuted(muted)
+    #     self.sound_button.setText("Звук выключен" if muted else "Звук включён")
 
     def seek(self, milliseconds: int):
         if self.timeline.isEnabled():
