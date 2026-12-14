@@ -1,4 +1,3 @@
-# pei_model.py
 from pathlib import Path
 from typing import Iterable
 
@@ -6,14 +5,11 @@ import cv2
 import torch
 import torchvision
 
-
-# Интервалы (начало, конец) в миллисекундах
+# Интервалы в миллисекундах
 Segment = tuple[int, int]
 
-# Путь к весам — положи .pt рядом с этим файлом
 MODEL_PATH = Path(__file__).with_name("model.pt")
 
-# Порядок классов должен совпадать с model_classes.json, сохранённым при обучении
 CLASSES = ["SOLDERING", "OTHER_ACTIVITY", "IDLE", "UNCERTAIN"]
 NUM_CLASSES = len(CLASSES)
 SOLDERING_INDEX = CLASSES.index("SOLDERING")
@@ -49,7 +45,6 @@ def _load_model():
 
         state_dict = torch.load(MODEL_PATH, map_location="cpu")
 
-        # На случай, если веса сохранены под ключом "model_state_dict" / "state_dict"
         if isinstance(state_dict, dict) and "model_state_dict" in state_dict:
             state_dict = state_dict["model_state_dict"]
         elif isinstance(state_dict, dict) and "state_dict" in state_dict:
